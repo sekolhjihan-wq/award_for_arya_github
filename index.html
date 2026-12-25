@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08172d">
+  <title>The Gentleman Awards — Arya</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+    :root{--navy:#07162b;--navy2:#102746;--blue:#a9d5ff;--pale:#e5f3ff;--silver:#dce8f4}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:#f5f9ff;font-family:Montserrat,Arial,sans-serif;background:radial-gradient(ellipse at 50% 12%,#23466c 0%,#102744 35%,#07162b 78%);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#e8f4ff 1px,transparent 1px);background-size:37px 37px}
+    .stars span{position:fixed;color:#d7ecff;opacity:.6;animation:twinkle 3s ease-in-out infinite;pointer-events:none}
+    @keyframes twinkle{50%{opacity:.15;transform:scale(.7)}}
+    .intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#07162b,#17395d);transition:opacity .8s,visibility .8s}
+    .intro.hide{opacity:0;visibility:hidden}
+    .intro-box{text-align:center;max-width:520px}
+    .eyebrow{font-size:10px;letter-spacing:4px;color:var(--blue);text-transform:uppercase}
+    .intro h1{font:600 clamp(38px,8vw,66px)/.98 'Cormorant Garamond',serif;margin:22px 0 14px}
+    .intro p{font-size:12px;line-height:1.8;color:#c7d9eb;letter-spacing:1px}
+    button{border:0;cursor:pointer;font-family:inherit}
+    .start{margin-top:22px;padding:15px 30px;border:1px solid #b9dafa;border-radius:3px;background:linear-gradient(120deg,#dceeff,#8ebce8);color:#0b2039;font-weight:700;letter-spacing:2px;font-size:11px;box-shadow:0 8px 35px #0005;transition:.25s}
+    .start:hover{transform:translateY(-3px);box-shadow:0 12px 40px #7cb8ee55}
+    main{width:min(900px,92vw);margin:0 auto;padding:48px 0 34px;text-align:center;opacity:0;transform:translateY(18px);transition:1s}
+    main.show{opacity:1;transform:none}
+    .topline{font-size:10px;letter-spacing:4px;color:#b8d9f7}
+    .heading{font:600 clamp(38px,7vw,64px)/.95 'Cormorant Garamond',serif;letter-spacing:2px;margin:16px 0 8px;text-shadow:0 4px 25px #0007}
+    .sub{font-size:10px;letter-spacing:3px;color:#b5cde4}
+    .ornament{display:flex;align-items:center;gap:14px;justify-content:center;margin:25px auto;color:#c9e3fa;font-size:15px}
+    .ornament:before,.ornament:after{content:"";height:1px;width:90px;background:linear-gradient(90deg,transparent,#b9d8f5)}
+    .ornament:after{transform:rotate(180deg)}
+    .award-frame{position:relative;width:min(390px,84vw);margin:0 auto;padding:12px;border:1px solid #c5dff8;background:linear-gradient(145deg,#dcecff,#6d9bc4 30%,#e6f2ff 52%,#628db8 75%,#d8eaff);box-shadow:0 22px 65px #0008,0 0 35px #a6d2ff30;animation:rise 1.2s both}
+    .award-inner{padding:8px;background:#0a1b31;border:1px solid #8eafd0}
+    .photo-wrap{overflow:hidden;aspect-ratio:4/5;background:#183553}
+    .photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}
+    .award-label{font-size:9px;letter-spacing:3px;color:#b9d9f7;margin:18px 0 8px}
+    .award-title{font:700 clamp(29px,6vw,48px)/.95 'Cormorant Garamond',serif;color:#eff7ff;margin:0 auto;max-width:720px;text-shadow:0 2px 18px #8fcaff55}
+    .recipient{font:500 21px 'Cormorant Garamond',serif;color:#b9d9f7;letter-spacing:1px;margin:14px 0 0}
+    .seal{width:62px;height:62px;margin:23px auto 0;border:1px solid #b7d8f5;border-radius:50%;display:grid;place-items:center;color:#d8ebfc;font:25px 'Cormorant Garamond',serif;box-shadow:0 0 25px #9ccfff25}
+    .footer{margin:26px 0 0;color:#a9c4df;font-size:9px;letter-spacing:3px}
+    .music-note{margin:24px auto 0;color:#c5dcef;font-size:10px;letter-spacing:1px}
+    .music-note a{color:#d8edff}
+    .modal{position:fixed;inset:0;z-index:8;background:#020914c9;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:.4s}
+    .modal.open{opacity:1;visibility:visible}
+    .modal-card{position:relative;width:min(460px,94vw);padding:34px 26px 30px;text-align:center;background:linear-gradient(145deg,#132f4e,#08172b);border:1px solid #b8d9f7;box-shadow:0 25px 90px #000b;transform:translateY(15px);transition:.4s}
+    .modal.open .modal-card{transform:none}
+    .modal-card:before{content:"";position:absolute;inset:7px;border:1px solid #6e91b5;pointer-events:none}
+    .modal-kicker{color:#b8d9f7;letter-spacing:4px;font-size:9px}
+    .modal h2{font:600 43px/.95 'Cormorant Garamond',serif;margin:16px 0;color:#f1f8ff}
+    .modal p{font-size:12px;line-height:1.9;color:#d3e4f4;max-width:340px;margin:0 auto}
+    .close{margin-top:23px;padding:12px 23px;background:#d7eaff;color:#0a2038;font-size:10px;font-weight:700;letter-spacing:2px}
+    .tiny{margin-top:22px;font-size:9px;color:#9ebbd8;letter-spacing:2px}
+    #player{position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;opacity:.01;pointer-events:none}
+    @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+    @media(max-width:520px){main{padding-top:35px}.heading{letter-spacing:1px}.award-frame{width:min(340px,86vw)}.ornament{margin:20px auto}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true">
+    <span style="top:12%;left:12%">✦</span><span style="top:22%;right:14%;animation-delay:1s">✧</span>
+    <span style="top:66%;left:8%;animation-delay:2s">✦</span><span style="top:78%;right:10%;animation-delay:.5s">✧</span>
+    <span style="top:43%;right:5%;animation-delay:1.5s">·</span>
+  </div>
+
+  <section class="intro" id="intro">
+    <div class="intro-box">
+      <div class="eyebrow">A special day · A special person</div>
+      <h1>A Little Award<br>For You</h1>
+      <p>Someone deserves a very special award today.<br>Are you ready to see it?</p>
+      <button class="start" id="startBtn">OPEN YOUR AWARD ✦</button>
+      <div class="tiny">PLEASE TURN YOUR SOUND ON</div>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="topline">THE 2026 GENTLEMAN AWARDS</div>
+    <h1 class="heading">A VERY SPECIAL HONOUR</h1>
+    <div class="sub">PRESENTED WITH LOVE</div>
+    <div class="ornament">✦</div>
+
+    <div class="award-frame">
+      <div class="award-inner">
+        <div class="photo-wrap"><img src="arya.jpg" alt="Foto Arya"></div>
+        <div class="award-label">THIS AWARD IS PROUDLY PRESENTED TO</div>
+        <div class="recipient">Arya Javier Rakasana</div>
+      </div>
+    </div>
+
+    <div class="ornament">✧</div>
+    <div class="award-label">THE ONE AND ONLY TITLE</div>
+    <h2 class="award-title">THE MOST GENTLEMAN<br>IN THE WORLD</h2>
+    <div class="seal">A♡</div>
+    <div class="footer">MADE ESPECIALLY FOR YOU · WITH LOVE</div>
+    <div class="music-note">♫ Now playing: “Slut!” — Taylor Swift</div>
+  </main>
+
+  <div id="player" aria-hidden="true"></div>
+
+  <section class="modal" id="birthdayModal" role="dialog" aria-modal="true" aria-labelledby="birthdayTitle">
+    <div class="modal-card">
+      <div class="modal-kicker">A LITTLE BIRTHDAY NOTE</div>
+      <h2 id="birthdayTitle">Happy 17th Birthday!</h2>
+      <p>Wishing you a year full of happiness, laughter, and beautiful memories. Keep being your wonderful self. You deserve all the good things in the world. ♡</p>
+      <button class="close" id="closeBtn">THANK YOU ♡</button>
+      <div class="tiny">WITH LOVE, JUST FOR YOU</div>
+    </div>
+  </section>
+
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const intro = document.getElementById('intro');
+    const main = document.getElementById('main');
+    const modal = document.getElementById('birthdayModal');
+    let playerStarted = false;
+
+    function startMusic() {
+      if (playerStarted) return;
+      playerStarted = true;
+      // Official YouTube audio upload for the song; playback starts after the visitor taps Start.
+      const iframe = document.createElement('iframe');
+      iframe.title = 'Slut! by Taylor Swift';
+      iframe.allow = 'autoplay; encrypted-media';
+      iframe.src = 'https://www.youtube-nocookie.com/embed/E1Y3RD3Vt7I?autoplay=1&playsinline=1&loop=1&playlist=E1Y3RD3Vt7I';
+      document.getElementById('player').appendChild(iframe);
+    }
+
+    startBtn.addEventListener('click', () => {
+      startMusic();
+      intro.classList.add('hide');
+      main.classList.add('show');
+      setTimeout(() => modal.classList.add('open'), 2600);
+    });
+
+    document.getElementById('closeBtn').addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) modal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
